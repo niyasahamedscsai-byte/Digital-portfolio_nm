@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio • Niyas Ahamed S</title>
+  <style>
+    /* Base reset & variables */
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0b1220;
+      --surface: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --brand: #3b82f6;
+      --brand-2: #60a5fa;
+      --ring: rgba(59,130,246,.35);
+      --card: #111827;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 18, 32, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, .15);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: .5px; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--brand); }
+    .nav-menu { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+    .nav-menu a { color: var(--text); text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+    .nav-menu a:hover { background: rgba(148,163,184,.08); }
+    .nav-toggle { display: none; background: transparent; border: none; font-size: 1.4rem; color: var(--text); }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section.alt { background: linear-gradient(180deg, rgba(148,163,184,.06), transparent); }
+    h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+    p { color: var(--text); opacity: .92; }
+
+    /* Hero */
+    .hero { padding: 72px 0; display: grid; gap: 18px; }
+    .hero h1 { font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); }
+    .hero h1 span { color: var(--brand); }
+    .subtitle { color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; margin-top: 14px; }
+    .contact-line { margin-top: 12px; color: var(--muted); }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 12px;
+           text-decoration: none; font-weight: 600; border: 1px solid rgba(148,163,184,.3); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: white; border: none; box-shadow: 0 8px 24px var(--ring); }
+    .btn.ghost { color: var(--text); }
+    .btn.secondary { background: #1f2937; color: var(--text); }
+    .btn.small { padding: 8px 12px; font-size: .9rem; }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1.4fr .8fr; gap: 28px; }
+    @media (max-width: 800px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-toggle { display: inline-block; }
+      .nav-menu { display: none; position: absolute; top: 56px; right: 4vw; background: var(--surface); padding: 10px; border-radius: 10px; }
+      .nav-menu.show { display: flex; flex-direction: column; min-width: 200px; }
+    }
+
+    /* Cards */
+    .resume-cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 16px; }
+    .resume-card, .project-card, .reveal-card { background: var(--surface); border: 1px solid rgba(148,163,184,.12); border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+    .about-panel { background: var(--card); border: 1px solid rgba(148,163,184,.12); border-radius: 16px; padding: 18px; }
+
+    /* Chip list */
+    .chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; }
+    .chip-list li { background: #1f2937; border: 1px solid rgba(148,163,184,.24); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: .95rem; }
+
+    /* Projects */
+    .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    @media (max-width: 900px) { .card-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } }
+
+    .reveal-card { position: relative; overflow: hidden; min-height: 180px; }
+    .reveal-card__body { position: relative; z-index: 1; }
+    .reveal-card__reveal { position: absolute; left: 0; right: 0; bottom: -100%; background: linear-gradient(180deg, var(--brand), var(--brand-2)); color: white; padding: 18px; transition: bottom .4s ease; }
+    .reveal-card:hover .reveal-card__reveal { bottom: 0; }
+
+    .table-preview table { width: 100%; border-collapse: collapse; background: #0b1020; }
+    .table-preview th, .table-preview td { border: 1px solid rgba(148,163,184,.35); padding: 8px 12px; text-align: left; }
+    .table-preview th { background: #1d243a; }
+
+    /* Forms */
+    .contact-form .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .contact-form label { display: grid; gap: 6px; font-weight: 600; color: var(--muted); }
+    .contact-form input, .contact-form textarea, .mini-form input {
+      padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.24);
+      background: #0c1326; color: var(--text);
+    }
+    .mini-form { display: grid; gap: 10px; margin-top: 12px; }
+    .form-msg { margin-top: 10px; min-height: 1.2em; color: var(--muted); }
+
+    /* Footer */
+    .site-footer { padding: 32px 0 56px; border-top: 1px solid rgba(148,163,184,.15); margin-top: 32px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#" class="brand">Niyas<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">☰</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero container">
+      <div class="hero-text">
+        <h1>Hi, I'm <span>Niyas Ahamed S</span></h1>
+        <p class="subtitle">Web Developer — building clean, responsive websites and apps.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="#contact" class="btn ghost">Contact Me</a>
+        </div>
+        <p class="contact-line">📧 niyasahamedscsai@srmasc.ac.in · 📞 9342753048 · 📍 Karasangal, Kanchipuram</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container">
+      <h2>About</h2>
+      <div class="grid-2">
+        <div>
+          <p>Enthusiastic and dedicated web developer with a strong foundation in front-end and back-end technologies including HTML, CSS, Java, and Python. Passionate about building clean, responsive websites and web applications. Currently pursuing <strong>B.Sc. in Computer Science & Artificial Intelligence (2024–2027)</strong> at SRM Arts and Science College.</p>
+          <div class="resume-cards">
+            <div class="resume-card">
+              <h3>Education</h3>
+              <p><strong>B.Sc. CS & AI</strong><br/>SRM Arts and Science College (2024–2027)</p>
+            </div>
+            <div class="resume-card">
+              <h3>Experience</h3>
+              <p>Actively seeking internships and entry-level opportunities.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-panel">
+          <h3>Quick Facts</h3>
+          <ul>
+            <li>Location: Karasangal, Padappai, Kanchipuram – 601301</li>
+            <li>Open to internships/trainee roles</li>
+            <li>Interested in Frontend & Python</li>
+          </ul>
+          <a class="btn secondary" href="#contact">Hire Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section alt container">
+      <h2>Skills</h2>
+      <ul class="chip-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Java</li>
+        <li>Python</li>
+        <li>Data Structures</li>
+        <li>Responsive Design</li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <h2>Projects</h2>
+      <div class="card-grid">
+        <article class="reveal-card">
+          <div class="reveal-card__body">
+            <h3>Profile Card UI</h3>
+            <p>Hover to reveal contact details.</p>
+          </div>
+          <div class="reveal-card__reveal">
+            <p><strong>Email:</strong> niyasahamedscsai@srmasc.ac.in</p>
+            <p><strong>Phone:</strong> 9342753048</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Class Time Table</h3>
+          <p>A tidy HTML table layout demo.</p>
+          <details>
+            <summary>Preview</summary>
+            <div class="table-preview">
+              <table>
+                <tr><th>Day</th><th>Subject</th></tr>
+                <tr><td>Monday</td><td>Math</td></tr>
+                <tr><td>Tuesday</td><td>English</td></tr>
+                <tr><td>Wednesday</td><td>Science</td></tr>
+              </table>
+            </div>
+          </details>
+        </article>
+
+        <article class="project-card">
+          <h3>Registration Form</h3>
+          <p>Clean, accessible registration form UI.</p>
+          <details>
+            <summary>Preview</summary>
+            <form class="mini-form" onsubmit="event.preventDefault(); alert('Demo only!');">
+              <label>Full Name <input type="text" required /></label>
+              <label>Email <input type="email" required /></label>
+              <label>Password <input type="password" required /></label>
+              <button class="btn small" type="submit">Register</button>
+            </form>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt container">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form">
+        <div class="form-grid">
+          <label>Full Name <input type="text" name="name" required /></label>
+          <label>Email <input type="email" name="email" required /></label>
+          <label>Message <textarea name="message" rows="5" required></textarea></label>
+        </div>
+        <button type="submit" class="btn primary">Send Message</button>
+        <p id="formMsg" class="form-msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Niyas Ahamed S — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    navToggle?.addEventListener('click', () => {
+      const show = navMenu.classList.toggle('show');
+      navToggle.setAttribute('aria-expanded', String(show));
+    });
+
+    // Contact form (demo)
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+      msg.textContent = 'Thanks, ' + (data.name || 'there') + '! Your message has been recorded (demo).';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
