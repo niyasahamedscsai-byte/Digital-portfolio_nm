@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio • Niyas Ahamed S</title>
+  <meta name="description" content="Portfolio of Niyas Ahamed S — Web Developer" />
+  <link rel="preconnect" href="#" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#" class="brand">Niyas<span>.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">☰</button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / HOME -->
+    <section id="home" class="hero container">
+      <div class="hero-text">
+        <h1>Hi, I'm <span>Niyas Ahamed S</span></h1>
+        <p class="subtitle">Web Developer — building clean, responsive websites and apps.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="#contact" class="btn ghost">Contact Me</a>
+        </div>
+        <p class="contact-line">
+          📧 niyasahamedscsai@srmasc.ac.in · 📞 9342753048 · 📍 Karasangal, Kanchipuram
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT / RESUME -->
+    <section id="about" class="section container">
+      <h2>About</h2>
+      <div class="grid-2">
+        <div>
+          <p>
+            Enthusiastic and dedicated web developer with a strong foundation in front-end and
+            back-end technologies including HTML, CSS, Java, and Python. Passionate about building
+            clean, responsive websites and web applications. Currently pursuing
+            <strong>B.Sc. in Computer Science &amp; Artificial Intelligence (2024–2027)</strong>
+            at SRM Arts and Science College.
+          </p>
+          <div class="resume-cards">
+            <div class="resume-card">
+              <h3>Education</h3>
+              <p><strong>B.Sc. CS &amp; AI</strong><br/>SRM Arts and Science College (2024–2027)</p>
+            </div>
+            <div class="resume-card">
+              <h3>Experience</h3>
+              <p>Actively seeking internships and entry-level opportunities.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-panel">
+          <h3>Quick Facts</h3>
+          <ul>
+            <li>Location: Karasangal, Padappai, Kanchipuram – 601301</li>
+            <li>Open to internships/trainee roles</li>
+            <li>Interested in Frontend &amp; Python</li>
+          </ul>
+          <a class="btn secondary" href="#contact">Hire Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section alt container">
+      <h2>Skills</h2>
+      <ul class="chip-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Java</li>
+        <li>Python</li>
+        <li>Data Structures</li>
+        <li>Responsive Design</li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS (includes a 'card reveal' inspired component) -->
+    <section id="projects" class="section container">
+      <h2>Projects</h2>
+      <div class="card-grid">
+        <article class="reveal-card">
+          <div class="reveal-card__body">
+            <h3>Profile Card UI</h3>
+            <p>Hover to reveal contact details.</p>
+          </div>
+          <div class="reveal-card__reveal">
+            <p><strong>Email:</strong> niyasahamedscsai@srmasc.ac.in</p>
+            <p><strong>Phone:</strong> 9342753048</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Class Time Table</h3>
+          <p>A tidy HTML table layout demo.</p>
+          <details>
+            <summary>Preview</summary>
+            <div class="table-preview">
+              <table>
+                <tr><th>Day</th><th>Subject</th></tr>
+                <tr><td>Monday</td><td>Math</td></tr>
+                <tr><td>Tuesday</td><td>English</td></tr>
+                <tr><td>Wednesday</td><td>Science</td></tr>
+              </table>
+            </div>
+          </details>
+        </article>
+
+        <article class="project-card">
+          <h3>Registration Form</h3>
+          <p>Clean, accessible registration form UI.</p>
+          <details>
+            <summary>Preview</summary>
+            <form class="mini-form" onsubmit="event.preventDefault(); alert('Demo only!');">
+              <label>Full Name <input type="text" required /></label>
+              <label>Email <input type="email" required /></label>
+              <label>Password <input type="password" required /></label>
+              <button class="btn small" type="submit">Register</button>
+            </form>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section alt container">
+      <h2>Contact</h2>
+      <form id="contactForm" class="contact-form">
+        <div class="form-grid">
+          <label>Full Name
+            <input type="text" name="name" required />
+          </label>
+          <label>Email
+            <input type="email" name="email" required />
+          </label>
+          <label>Message
+            <textarea name="message" rows="5" required></textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn primary">Send Message</button>
+        <p id="formMsg" class="form-msg" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Niyas Ahamed S — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
